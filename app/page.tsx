@@ -1,21 +1,23 @@
-"use client"
-
 import Hero from "@/sections/Hero";
-import About from "@/sections/About";
-import Skills from "@/sections/Skills"
+import Highlights from "@/sections/Highlights";
 import Projects from "@/sections/Projects";
+import Experience from "@/sections/Experience";
+import Skills from "@/sections/Skills";
+import Playground from "@/sections/Playground";
+import About from "@/sections/About";
 import Contact from "@/sections/Contact";
-import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <main>
       <Hero />
-      <About />
-      <Skills />
+      <Highlights />
       <Projects />
+      <Experience />
+      <Skills />
+      <Playground />
+      <About />
       <Contact />
-      <Footer />
     </main>
   );
 }

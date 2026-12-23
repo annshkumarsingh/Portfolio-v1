@@ -1,42 +1,57 @@
+import Link from "next/link";
+import { ArrowUp } from "lucide-react";
+import { profile } from "@/data/portfolio";
+
 export default function Footer() {
   return (
-    <footer className="mt-32 md:pb-10">
-      <div
-        className="
-          max-w-6xl mx-auto px-6 py-6
-          rounded-2xl
-          bg-white/60 backdrop-blur-xl
-          shadow-sm
-          flex flex-col md:flex-row
-          justify-between items-center gap-4
-        "
-      >
-        <p className="text-sm text-gray-600">
-          © {new Date().getFullYear()} Annsh Kumar Singh. All rights reserved.
-        </p>
+    <footer className="border-t border-[var(--border)] bg-[var(--bg)]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="space-y-1">
+          <p className="text-sm font-medium text-[var(--fg)]">
+            {profile.name}
+          </p>
+          <p className="font-mono text-xs text-[var(--fg-muted)]">
+            © {new Date().getFullYear()} · {profile.role}
+          </p>
+        </div>
 
-        <div className="flex gap-6 text-sm font-medium">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[var(--fg-secondary)]">
           <a
-            href="https://github.com/annshkumarsingh"
+            href={profile.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:opacity-70 transition"
+            className="hover:text-[var(--fg)] transition-colors"
           >
             GitHub
           </a>
           <a
-            href="https://linkedin.com/in/annshkumarsingh"
+            href={profile.socials.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:opacity-70 transition"
+            className="hover:text-[var(--fg)] transition-colors"
           >
             LinkedIn
           </a>
           <a
-            href="mailto:annshkumarsingh@gmail.com"
-            className="hover:opacity-70 transition"
+            href={profile.socials.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--fg)] transition-colors"
           >
-            Email
+            LeetCode
+          </a>
+          <Link
+            href="/resume"
+            className="hover:text-[var(--fg)] transition-colors"
+          >
+            Resume
+          </Link>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1 text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+          >
+            Top
+            <ArrowUp className="w-3 h-3" aria-hidden />
           </a>
         </div>
       </div>
